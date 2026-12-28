@@ -1,5 +1,6 @@
 import os
-import discord, aiohttp, urllib.parse
+import discord
+import edge_tts, aiohttp, urllib.parse
 from discord.ext import commands
 PERSONALITY = """[Character Profile]
 Name: [Bebas diisi, default: Ishimi / Mona-vibe]
@@ -89,5 +90,19 @@ async def leave(ctx):
     else:
         await ctx.send('Aku lagi gak di VC.')
 
+
+@bot.command()
+async def ngomong(ctx, *, teks: str = ""):
+    if not ctx.voice_client:
+        return
+    if not teks:
+        return
+    comm = edge_tts.Communicate(teks, voice="id-ID-GadisNeural")
+    await comm.save("suara.mp3")
+    vc = ctx.voice_client
+    if vc.is_playing():
+        vc.stop()
+    vc.play(discord.FFmpegPCMAudio("suara.mp3"))
+    await ctx.send(f"Ngomong: {teks}")
 TOKEN = os.getenv("DISCORD_TOKEN")
 bot.run(TOKEN)
