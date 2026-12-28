@@ -69,5 +69,5 @@ async def on_message(message):
                 jawab = await r.text()
         await message.channel.send(jawab[:1900])
     await bot.process_commands(message)
-TOKEN = open("token.txt").read().strip()
+TOKEN = os.getenv("DISCORD_TOKEN")
 bot.run(TOKEN)
