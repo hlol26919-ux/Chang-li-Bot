@@ -100,13 +100,15 @@ async def ngomong(ctx, *, teks: str = ""):
         return
     comm = edge_tts.Communicate(teks, voice="id-ID-GadisNeural")
     await comm.save("suara.mp3")
+    import subprocess
+    subprocess.run(["ffmpeg", "-y", "-i", "suara.mp3", "-ar", "48000", "-ac", "2", "suara_fix.mp3"], capture_output=True)
     import os
     await ctx.send(f"ukuran file: {os.path.getsize('suara.mp3')} byte")
-    await ctx.send(file=discord.File('suara.mp3'))
+    await ctx.send(file=discord.File('suara_fix.mp3'))
     vc = ctx.voice_client
     if vc.is_playing():
         vc.stop()
-    vc.play(discord.FFmpegPCMAudio("suara.mp3"))
+    vc.play(discord.FFmpegPCMAudio("suara_fix.mp3"))
     await ctx.send(f"Ngomong: {teks}")
 TOKEN = os.getenv("DISCORD_TOKEN")
 bot.run(TOKEN)
