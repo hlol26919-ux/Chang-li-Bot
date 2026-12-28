@@ -92,23 +92,27 @@ async def leave(ctx):
 
 
 @bot.command()
-async def ngomong(ctx, *, teks: str = ""):
-    if not ctx.voice_client:
-        await ctx.send("Aku belum di VC, kirim !join dulu!")
-        return
+async def ngomong(ctx, *, teks=""):
     if not teks:
+        await ctx.send("Kasih teksnya dong")
         return
-    comm = edge_tts.Communicate(teks, voice="id-ID-GadisNeural")
-    await comm.save("suara.mp3")
-    import subprocess
-    subprocess.run(["ffmpeg", "-y", "-i", "suara.mp3", "-ar", "48000", "-ac", "2", "suara_fix.mp3"], capture_output=True)
-    import os
-    await ctx.send(f"ukuran file: {os.path.getsize('suara.mp3')} byte")
-    await ctx.send(file=discord.File('suara_fix.mp3'))
-    vc = ctx.voice_client
-    if vc.is_playing():
-        vc.stop()
-    vc.play(discord.FFmpegPCMAudio("suara_fix.mp3"))
-    await ctx.send(f"Ngomong: {teks}")
-TOKEN = os.getenv("DISCORD_TOKEN")
+    vc = ctx.guild.voice_client
+    if not vc:
+        await ctx.send("Aku belum di VC! !join dulu")
+        return
+    await ctx.send("Oke, aku ngomong sekarang... dengerin!")
+    try:
+        comm = edge_tts.Communicate(teks, "ja-JP-NanamiNeural")
+        await comm.save("suara.mp3")
+        import subprocess as sp, asyncio
+        sp.run(["ffmpeg", "-y", "-i", "suara.mp3", "-ar", "48000", "-ac", "2", "suara_fix.mp3"], capture_output=True)
+        if vc.is_playing():
+            vc.stop()
+        vc.play(discord.FFmpegPCMAudio("suara_fix.mp3"))
+        while vc.is_playing():
+            await asyncio.sleep(0.5)
+        await ctx.send("Udah ngomong! Kedengeran kan?")
+    except Exception as e:
+        await ctx.send(f"Gagal ngomong: {e}")
+
 bot.run(TOKEN)
