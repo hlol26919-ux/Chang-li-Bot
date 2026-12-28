@@ -4,3 +4,4 @@ davey
 edge-tts
 davey
 gtts
+edge-tts

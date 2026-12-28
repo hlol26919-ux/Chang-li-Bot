@@ -1,6 +1,6 @@
 import os
 import discord
-from gtts import gTTS, aiohttp, urllib.parse
+import edge_tts, aiohttp, urllib.parse
 from discord.ext import commands
 PERSONALITY = """[Character Profile]
 Name: [Bebas diisi, default: Ishimi / Mona-vibe]
