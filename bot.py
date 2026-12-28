@@ -1,3 +1,4 @@
+import os
 import discord, aiohttp, urllib.parse
 from discord.ext import commands
 PERSONALITY = """[Character Profile]
