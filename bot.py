@@ -94,6 +94,7 @@ async def leave(ctx):
 @bot.command()
 async def ngomong(ctx, *, teks: str = ""):
     if not ctx.voice_client:
+        await ctx.send("Aku belum di VC, kirim !join dulu!")
         return
     if not teks:
         return
